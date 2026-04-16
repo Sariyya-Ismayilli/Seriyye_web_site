@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Konsert Portalı - Ödəniş</title>
+<style>
+/* ================= Ümumi body ================= */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#323252,#471010);
+  margin:0;
+  padding:0;
+  color:white;
+}
+
+/* ================= Başlıq ================= */
+header {
+  background:#471010;
+  padding:25px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  color:yellowgreen;
+  box-shadow:0 4px 10px rgba(0,0,0,0.7);
+}
+
+/* ================= Main konteyner ================= */
+main {
+  max-width: 900px;
+  margin: 30px auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: rgba(50,50,50,0.85);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+  animation: fadeIn 1s ease;
+}
+
+/* ================= Konsert şəkli ================= */
+.order-img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+/* ================= Bilet və ödəniş informasiya konteyner ================= */
+.order-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ================= Ödəniş düyməsi ================= */
+button {
+  padding: 12px 20px;
+  background: limegreen;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background: green;
+}
+
+/* ================= Ödəniş Modal ================= */
+#paymentModal {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+#paymentContent {
+  background: #2f2f3a;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  color: white;
+  box-shadow: 0 0 20px black;
+  animation: fadeIn 0.5s ease;
+}
+#paymentContent input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: none;
+}
+#payButton { background: limegreen; }
+#payButton:hover { background: green; }
+#closeModal { background: crimson; margin-top:10px; }
+#closeModal:hover { background:red; }
+
+/* ================= Modal animasiyası ================= */
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(-20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+
+/* ================= Footer ================= */
+footer {
+  text-align:center;
+  padding:15px;
+  background:#471010;
+  color:white;
+  margin-top:30px;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+<body>
+
+<header>Mini Konsert Portalı - Ödəniş</header>
+
+<main>
+  <img id="concertImg" class="order-img" src="" alt="Konsert Şəkli">
+
+  <div class="order-info">
+    <p id="ticketsInfo"></p> <!-- Bilet sayı -->
+    <p id="totalInfo"></p>   <!-- Ümumi ödəniş -->
+    <button onclick="openModal()">Ödəniş et</button> <!-- Ödəniş düyməsi -->
+  </div>
+</main>
+
+<div id="paymentModal">
+  <div id="paymentContent">
+    <h3 style="text-align:center;">Ödəniş</h3>
+    <p id="paymentInfo"></p>
+
+    <form onsubmit="return completePayment()">
+      Kart nömrəsi:<br>
+      <input type="text" required><br>
+      CVV:<br>
+      <input type="text" required><br>
+      Son istifadə tarixi:<br>
+      <input type="text" placeholder="MM/YY" required><br><br>
+      <button type="submit" id="payButton">Ödə</button>
+    </form>
+
+    <button id="closeModal" onclick="closeModal()">Bağla</button>
+  </div>
+</div>
+
+<footer>©️ 2026 Mini Konsert Portalı</footer>
+
+<script>
+// ================= LocalStorage-dən məlumatları alırıq =================
+let order = JSON.parse(localStorage.getItem("currentOrder")) || {};
+
+// ================= Konsert şəkilləri =================
+const concertImages = {
+  "Rihanna Live Bakı - 20 Mart 2026": "rihanna.jpg",
+  "Coldplay Şou - 5 Aprel 2026": "coldplay.jpg",
+  "Ed Sheeran Konserti - 18 May 2026": "edsheeran.jpg"
+};
+
+// ================= Şəkli təyin edirik =================
+document.getElementById("concertImg").src = concertImages[order.concert] || "";
+
+// ================= Bilet sayı və Ümumi ödəniş =================
+document.getElementById("ticketsInfo").textContent = "Bilet sayı: " + order.tickets;
+document.getElementById("totalInfo").textContent = "Ümumi ödəniş: $" + order.total;
+
+// ================= Modal funksiyaları =================
+function openModal() {
+  document.getElementById("paymentModal").style.display = "flex";
+  document.getElementById("paymentInfo").innerHTML =
+    "Bilet sayı: " + order.tickets + "<br>Məbləğ: $" + order.total;
+}
+
+function closeModal() {
+  document.getElementById("paymentModal").style.display = "none";
+}
+
+function completePayment() {
+  document.getElementById("paymentInfo").innerHTML =
+    "<strong>Ödəniş uğurla tamamlandı!</strong><br>Məbləğ: $" + order.total;
+  return false;
+}
+</script>
+
+</body>
+</html>

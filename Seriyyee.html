@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Konsert Portalı - Sifariş</title>
+<style>
+/* ================= Ümumi body ================= */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#323252,#471010);
+  margin:0;
+  padding:0;
+  color:white;
+}
+
+/* ================= Başlıq ================= */
+header {
+  background:#471010;
+  padding:25px;
+  text-align:center;
+  font-size:28px;
+  font-weight:bold;
+  color:yellowgreen;
+  box-shadow:0 4px 10px rgba(0,0,0,0.7);
+  animation: fadeInDown 1s ease;
+}
+
+/* ================= Form konteyner ================= */
+main {
+  max-width: 500px;
+  margin: 30px auto;
+  background: rgba(50,50,50,0.85);
+  padding:25px;
+  border-radius:15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+  animation: fadeIn 1s ease;
+}
+
+/* ================= Inputlar ================= */
+input, select {
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:none;
+}
+
+/* ================= Buton ================= */
+button {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:limegreen;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover {
+  background:green;
+}
+
+/* ================= Footer ================= */
+footer {
+  text-align:center;
+  padding:15px;
+  background:#471010;
+  color:white;
+  margin-top:30px;
+  box-shadow:0 -4px 10px rgba(0,0,0,0.5);
+}
+
+/* ================= Animasiyalar ================= */
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+@keyframes fadeInDown {
+  from {opacity:0; transform:translateY(-30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<header>Mini Konsert Portalı - Sifariş</header>
+
+<main>
+  <!-- ================= Form başlığı ================= -->
+  <h2 style="text-align:center; margin-bottom:20px;">Bilet sifarişi</h2>
+
+  <!-- ================= Sifariş Formu ================= -->
+
+  <form id="orderForm" action="save.php" method="POST">  <!--php fayli ile elaqe qurulur-->
+    Ad Soyad:<br>
+    <input type="text" name="ad_soyad" required><br>
+    Email:<br>
+    <input type="email" name="email" required><br>
+    Telefon:<br>
+    <input type="text" name="telefon" required><br>
+    Konsert seçimi:<br>
+    <select name="konsert_adi" required>
+      <option value="">Seçin</option>
+      <option value="Rihanna Live Bakı - 20 Mart 2026">Rihanna Live Bakı</option>
+      <option value="Coldplay Şou - 5 Aprel 2026">Coldplay Şou</option>
+      <option value="Ed Sheeran Konserti - 18 May 2026">Ed Sheeran Konserti</option>
+    </select><br>
+    Bilet sayı:<br>
+    <input type="number" name="bilet_sayi" min="1" value="1" required><br>
+
+    <!-- ================= Submit düyməsi ================= -->
+    <button type="submit">Sifarişi tamamla</button>
+  </form>
+</main>
+
+<footer>©️ 2026 Mini Konsert Portalı</footer>
+
+
+</body>
+</html>
